@@ -6,6 +6,9 @@ def generate_revenue_report(orders: list) -> dict:
     valid_orders_count = 0
 
     for order in orders:
+        if order.get("status", "").lower() in ("cancelled", "canceled"):
+            continue
+
         order_sum = calculate_order_total(order)
         total_revenue += order_sum
         valid_orders_count += 1
