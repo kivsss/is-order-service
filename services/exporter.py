@@ -1,4 +1,3 @@
-# Модуль формирования сводного отчета по выручке
 from services.calculator import calculate_order_total
 
 def generate_revenue_report(orders: list) -> dict:
@@ -6,20 +5,21 @@ def generate_revenue_report(orders: list) -> dict:
     valid_orders_count = 0
 
     for order in orders:
-        if order.get("status", "").lower() in ("cancelled", "canceled"):
+        if order.get("status") != "completed":
             continue
 
-        order_sum = calculate_order_total(order)
+        try:
+            order_sum = calculate_order_total(order)
+        except ValueError:
+            continue
+
         total_revenue += order_sum
         valid_orders_count += 1
-
-    if valid_orders_count > 0:
-        average_check = total_revenue / valid_orders_count
-    else:
-        average_check = 0.0
 
     return {
         "orders_processed": valid_orders_count,
         "total_revenue": round(total_revenue, 2),
-        "average_check": round(average_check, 2)
+        "average_check": round(
+            total_revenue / valid_orders_count, 2
+        ) if valid_orders_count else 0.0
     }

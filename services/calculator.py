@@ -1,3 +1,5 @@
+# Модуль расчета стоимости заказа ИС "OrderService"
+
 VAT_RATE = 0.20
 
 def calculate_order_total(order: dict) -> float:
@@ -10,11 +12,11 @@ def calculate_order_total(order: dict) -> float:
 
         subtotal += item["price"] * item["qty"]
 
-    if order.get("promo_code") == "PROMO2026" and subtotal >= 10000:
-        subtotal *= 0.85
-    elif subtotal > 5000:
+    # Применение скидки
+    if subtotal > 5000:
         subtotal *= 0.90
 
+    # Начисление НДС после скидки
     total = subtotal * (1 + VAT_RATE)
 
     return round(total, 2)
