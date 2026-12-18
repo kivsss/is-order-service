@@ -1,6 +1,6 @@
 # Модуль расчета стоимости заказа ИС "OrderService"
 
-VAT_RATE = 0.20  # Налог 20%
+VAT_RATE = 0.20  # Ставка НДС 20%
 
 def calculate_order_total(order: dict) -> float:
     items = order.get("items", [])
